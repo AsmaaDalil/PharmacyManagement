@@ -1,0 +1,58 @@
+﻿@model PharmacyManagement.Models.AppUser
+
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+        <div class="card">
+            <div class="text-center mb-4">
+                <h2 class="display-6 mb-2">انضم إلينا</h2>
+                <p class="text-muted">أنشئ حسابك الجديد الآن</p>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+            <form method="post" asp-controller="Account" asp-action="Register">
+                <div class="mb-3">
+                    <label class="form-label">الاسم الكامل</label>
+                    <input type="text" name="FullName" class="form-control" placeholder="أحمد محمد" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" name="Email" class="form-control" placeholder="example@email.com" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required />
+                </div>
+
+                <div class="alert alert-warning small">
+                    كلمة المرور يجب أن تحتوي على: 6 أحرف، حرف كبير، حرف صغير، رقم، رمز خاص
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-3">
+                    إنشاء حساب
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    لديك حساب؟
+                    <a asp-controller="Account" asp-action="Login" class="fw-bold">سجل دخول</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

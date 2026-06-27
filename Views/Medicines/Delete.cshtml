@@ -1,0 +1,62 @@
+﻿@model PharmacyManagement.Models.Medicine
+
+@{
+    ViewData["Title"] = "حذف دواء";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card border-danger">
+            <div class="text-center mb-4">
+                <h2 class="display-6 mb-2 text-danger">حذف دواء</h2>
+                <p class="text-muted">⚠️ هل أنت متأكد من حذف هذا الدواء؟</p>
+                <p class="text-danger small">هذه العملية لا يمكن التراجع عنها</p>
+            </div>
+
+            <div class="alert alert-danger">
+                <strong>تنبيه:</strong> أنت على وشك حذف دواء من النظام بشكل نهائي.
+            </div>
+
+            <div class="card bg-pink-soft mb-4">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">اسم الدواء</dt>
+                        <dd class="col-sm-8"><strong>@Model.Name</strong></dd>
+
+                        <dt class="col-sm-4 text-muted">الشركة المصنعة</dt>
+                        <dd class="col-sm-8">@Model.Manufacturer</dd>
+
+                        <dt class="col-sm-4 text-muted">السعر</dt>
+                        <dd class="col-sm-8">@Model.Price.ToString("C")</dd>
+
+                        <dt class="col-sm-4 text-muted">الكمية</dt>
+                        <dd class="col-sm-8">@Model.StockQuantity</dd>
+
+                        <dt class="col-sm-4 text-muted">تاريخ الانتهاء</dt>
+                        <dd class="col-sm-8">
+                            @Model.ExpiryDate.ToShortDateString()
+                            @if (Model.ExpiryDate < DateTime.Today)
+                            {
+                                <span class="badge badge-danger">منتهي</span>
+                            }
+                        </dd>
+
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            <dt class="col-sm-4 text-muted">الوصف</dt>
+                            <dd class="col-sm-8">@Model.Description</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger px-5">تأكيد الحذف</button>
+                    <a asp-action="Index" class="btn btn-outline-primary">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

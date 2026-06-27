@@ -1,0 +1,70 @@
+﻿@model PharmacyManagement.Models.Medicine
+
+@{
+    ViewData["Title"] = "إضافة دواء جديد";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card">
+            <div class="text-center mb-4">
+                <h2 class="display-6 mb-2">إضافة دواء جديد</h2>
+                <p class="text-muted">أدخل معلومات الدواء لإضافته إلى المخزون</p>
+            </div>
+
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Name" class="form-label">اسم الدواء</label>
+                        <input asp-for="Name" class="form-control" placeholder="مثال: بانادول" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Manufacturer" class="form-label">الشركة المصنعة</label>
+                        <input asp-for="Manufacturer" class="form-control" placeholder="مثال: شركة الحكمة" />
+                        <span asp-validation-for="Manufacturer" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Price" class="form-label">السعر</label>
+                        <input asp-for="Price" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="StockQuantity" class="form-label">الكمية</label>
+                        <input asp-for="StockQuantity" class="form-control" type="number" placeholder="0" />
+                        <span asp-validation-for="StockQuantity" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="ExpiryDate" class="form-label">تاريخ الانتهاء</label>
+                        <input asp-for="ExpiryDate" class="form-control" type="date" />
+                        <span asp-validation-for="ExpiryDate" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label">الوصف (اختياري)</label>
+                    <textarea asp-for="Description" class="form-control" rows="3" placeholder="وصف مختصر للدواء..."></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success px-5">حفظ الدواء</button>
+                    <a asp-action="Index" class="btn btn-outline-primary">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

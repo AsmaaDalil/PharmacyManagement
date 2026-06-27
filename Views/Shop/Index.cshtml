@@ -1,0 +1,32 @@
+﻿@model IEnumerable<PharmacyManagement.Models.Medicine>
+
+@{
+    ViewData["Title"] = "المتجر";
+}
+
+<h2 class="mb-4">المتجر</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">لا يوجد أدوية متاحة حالياً</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 col-lg-3 mb-4">
+                <div class="medicine-card">
+                    <h5 class="medicine-name">@item.Name</h5>
+                    <p class="text-muted small">@item.Manufacturer</p>
+                    <p class="price">@item.Price.ToString("C")</p>
+                    <p class="small text-muted">
+                        الكمية: @item.StockQuantity<br />
+                        ينتهي: @item.ExpiryDate.ToShortDateString()
+                    </p>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary w-100">تفاصيل</a>
+                </div>
+            </div>
+        }
+    </div>
+}

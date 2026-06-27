@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4 mb-3">صيدليتي</h1>
+    <p class="lead text-muted">نظام متكامل لإدارة الصيدلية بكل سهولة</p>
+    <hr class="w-25 mx-auto" style="border-color: #C9A86C; border-width: 2px;" />
+
+    <div class="row mt-5">
+        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+        {
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">إدارة الأدوية</h5>
+                        <p class="card-text">إضافة، تعديل، حذف الأدوية</p>
+                        <a asp-controller="Medicines" asp-action="Index" class="btn btn-primary">إدارة</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">إدارة المستخدمين</h5>
+                        <p class="card-text">عرض، تعديل، حذف المستخدمين</p>
+                        <a asp-controller="Users" asp-action="Index" class="btn btn-primary">إدارة</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">الصلاحية</h5>
+                        <p class="card-text">مراقبة الأدوية المنتهية</p>
+                        <a asp-controller="Medicines" asp-action="ExpiryDashboard" class="btn btn-warning">عرض</a>
+                    </div>
+                </div>
+            </div>
+        }
+        else if (User.Identity.IsAuthenticated && User.IsInRole("User"))
+        {
+            <div class="col-md-6 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">المتجر</h5>
+                        <p class="card-text">عرض جميع الأدوية المتاحة</p>
+                        <a asp-controller="Shop" asp-action="Index" class="btn btn-success">عرض الأدوية</a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">تسجيل الدخول</h5>
+                        <p class="card-text">سجل دخول للوصول إلى النظام</p>
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">دخول</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">إنشاء حساب</h5>
+                        <p class="card-text">ليس لديك حساب؟ سجل الآن</p>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-success">تسجيل</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

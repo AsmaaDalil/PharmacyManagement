@@ -1,0 +1,61 @@
+﻿@model PharmacyManagement.Models.AppUser
+
+@{
+    ViewData["Title"] = "تفاصيل المستخدم";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card">
+            <div class="text-center mb-4">
+                <h2 class="display-6 mb-2">تفاصيل المستخدم</h2>
+                <p class="text-muted">معلومات كاملة عن المستخدم</p>
+            </div>
+
+            <div class="card bg-pink-soft mb-4">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">الاسم الكامل</dt>
+                        <dd class="col-sm-8"><strong>@Model.FullName</strong></dd>
+
+                        <dt class="col-sm-4 text-muted">البريد الإلكتروني</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+
+                        <dt class="col-sm-4 text-muted">اسم المستخدم</dt>
+                        <dd class="col-sm-8">@Model.UserName</dd>
+
+                        <dt class="col-sm-4 text-muted">الدور</dt>
+                        <dd class="col-sm-8">
+                            @if (ViewBag.Roles != null && ViewBag.Roles.Count > 0)
+                            {
+                                <span class="badge badge-primary">@string.Join(", ", ViewBag.Roles)</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">لا يوجد</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">البريد مؤكد</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.EmailConfirmed)
+                            {
+                                <span class="badge badge-success">نعم</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger">لا</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4">تعديل</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger px-4">حذف</a>
+                <a asp-action="Index" class="btn btn-outline-primary">رجوع للقائمة</a>
+            </div>
+        </div>
+    </div>
+</div>

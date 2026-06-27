@@ -1,0 +1,83 @@
+﻿@model PharmacyManagement.Controllers.EditUserViewModel
+
+@{
+    ViewData["Title"] = "تعديل مستخدم";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card">
+            <div class="text-center mb-4">
+                <h2 class="display-6 mb-2">تعديل مستخدم</h2>
+                <p class="text-muted">قم بتحديث معلومات المستخدم</p>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FullName" class="form-label">الاسم الكامل</label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label">البريد الإلكتروني</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="UserName" class="form-label">اسم المستخدم</label>
+                        <input asp-for="UserName" class="form-control" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NewPassword" class="form-label">كلمة المرور الجديدة</label>
+                        <input asp-for="NewPassword" class="form-control" type="password" placeholder="اتركه فارغاً إذا لا تريد التغيير" />
+                        <span asp-validation-for="NewPassword" class="text-danger small"></span>
+                        <small class="text-muted">اترك الحقل فارغاً إذا لا تريد تغيير كلمة المرور</small>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">الأدوار</label>
+                    @for (int i = 0; i < Model.AllRoles.Count; i++)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox"
+                                   name="AllRoles[@i].IsSelected"
+                                   class="form-check-input"
+                                   value="true"
+                            @(Model.AllRoles[i].IsSelected ? "checked" : "") />
+                            <label class="form-check-label">@Model.AllRoles[i].RoleName</label>
+                            <input type="hidden" name="AllRoles[@i].RoleName" value="@Model.AllRoles[i].RoleName" />
+                            <input type="hidden" name="AllRoles[@i].IsSelected" value="false" />
+                        </div>
+                    }
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-5">حفظ التغييرات</button>
+                    <a asp-action="Index" class="btn btn-outline-primary">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

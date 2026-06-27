@@ -1,0 +1,79 @@
+﻿@model IEnumerable<PharmacyManagement.Models.Medicine>
+
+@{
+    ViewData["Title"] = "قائمة الأدوية";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>قائمة الأدوية</h2>
+    <a asp-action="Create" class="btn btn-success">إضافة دواء جديد</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">لا يوجد أدوية مسجلة</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>الشركة</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>تاريخ الانتهاء</th>
+                    <th>الحالة</th>
+                    <th>العمليات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var isLowStock = item.StockQuantity <= 5;
+                    var isExpired = item.ExpiryDate < DateTime.Today;
+
+                    <tr>
+                        <td><strong>@item.Name</strong></td>
+                        <td>@item.Manufacturer</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>
+                            @item.StockQuantity
+                            @if (isLowStock)
+                            {
+                                <span class="badge badge-warning">مخزون منخفض</span>
+                            }
+                        </td>
+                        <td>
+                            @item.ExpiryDate.ToShortDateString()
+                            @if (isExpired)
+                            {
+                                <span class="badge badge-danger">منتهي</span>
+                            }
+                        </td>
+                        <td>
+                            @if (isExpired)
+                            {
+                                <span class="badge badge-danger">منتهي الصلاحية</span>
+                            }
+                            else if (isLowStock)
+                            {
+                                <span class="badge badge-warning">مخزون منخفض</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-success">متوفر</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">تفاصيل</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">تعديل</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">حذف</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
