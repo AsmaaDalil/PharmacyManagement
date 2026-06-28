@@ -79,3 +79,8 @@ C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\obj\Debu
 C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\obj\Debug\net7.0\PharmacyManagement.pdb
 C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\obj\Debug\net7.0\PharmacyManagement.genruntimeconfig.cache
 C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\obj\Debug\net7.0\ref\PharmacyManagement.dll
+C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\bin\Debug\net7.0\Microsoft.OpenApi.dll
+C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\bin\Debug\net7.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\bin\Debug\net7.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\bin\Debug\net7.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\ACAD CENTER\source\repos\PharmacyManagement\PharmacyManagement\obj\Debug\net7.0\PharmacyManagement.MvcApplicationPartsAssemblyInfo.cs

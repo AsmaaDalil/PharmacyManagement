@@ -7,7 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddControllers(); // هذا يضيف الـ API
+builder.Services.AddControllers();
+builder.Services.AddSwaggerGen();  // ✅ هذا موجود
 
 // تسجيل DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -19,7 +20,7 @@ builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
-// إعدادات الـ Cookie (لـ Login)
+// إعدادات الـ Cookie
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
@@ -38,7 +39,6 @@ using (var scope = app.Services.CreateScope())
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<AppUser>>();
 
-        // 1. إنشاء الأدوار
         string[] roleNames = { "Admin", "User" };
         foreach (var roleName in roleNames)
         {
@@ -49,7 +49,6 @@ using (var scope = app.Services.CreateScope())
             }
         }
 
-        // 2. إنشاء مستخدم Admin
         var adminEmail = "admin@pharmacy.com";
         var adminPassword = "Admin@123";
         var adminUser = await userManager.FindByEmailAsync(adminEmail);
@@ -90,19 +89,22 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// ✅ أضف هذين السطرين هنا (قبل UseHttpsRedirection أو بعده)
+app.UseSwagger();      // ← هذا السطر ناقص!
+app.UseSwaggerUI();    // ← هذا السطر ناقص!
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthentication(); // هام جداً
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// ✅ هذا السطر ناقص! أضفه
-app.MapControllers(); // ← هذا يشغل الـ API
+app.MapControllers();
 
 app.Run();
